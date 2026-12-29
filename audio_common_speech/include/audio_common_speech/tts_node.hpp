@@ -36,7 +36,7 @@
 #include "audio_common_msgs/action/tts.hpp"
 #include "audio_common_msgs/msg/audio_stamped.hpp"
 
-namespace audio_common {
+namespace audio_common_speech {
 
 /**
  * @brief ROS 2 node that converts text to speech using @c espeak and streams
@@ -151,6 +151,6 @@ private:
   void execute_callback(const std::shared_ptr<GoalHandleTTS> goal_handle);
 };
 
-} // namespace audio_common
+} // namespace audio_common_speech
 
 #endif

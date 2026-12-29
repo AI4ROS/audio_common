@@ -22,11 +22,11 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "audio_common/stt_node.hpp"
+#include "audio_common_speech/stt_node.hpp"
 
 int main(int argc, char *argv[]) {
   rclcpp::init(argc, argv);
-  auto node = std::make_shared<audio_common::SttNode>();
+  auto node = std::make_shared<audio_common_speech::SttNode>();
   rclcpp::spin(node);
   rclcpp::shutdown();
   return 0;

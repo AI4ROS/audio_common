@@ -30,7 +30,7 @@ audio_common_dsp::Resampler resampler;
 auto resampled = resampler.process(mono, msg.audio.info.rate, 16000);
 ```
 
-The package is currently used by `audio_aec`. It is intentionally separate from
+The package is currently used by `audio_common_aec`. It is intentionally separate from
 the `audio_common` node package so DSP-only consumers do not pull in PortAudio
 or espeak.
 

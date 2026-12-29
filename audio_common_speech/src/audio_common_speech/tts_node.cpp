@@ -35,12 +35,12 @@
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp_action/rclcpp_action.hpp>
 
-#include "audio_common/tts_node.hpp"
 #include "audio_common/wave_file.hpp"
 #include "audio_common_msgs/action/tts.hpp"
 #include "audio_common_msgs/msg/audio_stamped.hpp"
+#include "audio_common_speech/tts_node.hpp"
 
-namespace audio_common {
+namespace audio_common_speech {
 
 using namespace std::chrono_literals;
 using std::placeholders::_1;
@@ -114,6 +114,7 @@ rclcpp_action::GoalResponse
 TtsNode::handle_goal(const rclcpp_action::GoalUUID &uuid,
                      std::shared_ptr<const TTS::Goal> goal) {
   (void)uuid;
+  (void)goal;
   return rclcpp_action::GoalResponse::ACCEPT_AND_EXECUTE;
 }
 
@@ -254,4 +255,4 @@ void TtsNode::execute_callback(
   goal_handle->succeed(result);
 }
 
-} // namespace audio_common
+} // namespace audio_common_speech

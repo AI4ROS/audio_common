@@ -951,7 +951,10 @@ WARN_LOGFILE =
 
 INPUT = README.md \
     audio_common \
-    audio_common_msgs
+    audio_common_msgs \
+    audio_common_dsp \
+    audio_common_speech \
+    audio_common_aec
 
 # This tag can be used to specify the character encoding of the source files
 # that doxygen parses. Internally doxygen uses the UTF-8 encoding. Doxygen uses

@@ -20,15 +20,13 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include <memory>
-
 #include <rclcpp/rclcpp.hpp>
 
-#include "audio_aec/aec_node.hpp"
+#include "audio_common_speech/tts_node.hpp"
 
-int main(int argc, char **argv) {
+int main(int argc, char *argv[]) {
   rclcpp::init(argc, argv);
-  auto node = std::make_shared<audio_aec::AecNode>();
+  auto node = std::make_shared<audio_common_speech::TtsNode>();
   rclcpp::spin(node);
   rclcpp::shutdown();
   return 0;

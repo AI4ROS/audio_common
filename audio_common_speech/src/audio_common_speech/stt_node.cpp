@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include "audio_common/stt_node.hpp"
+#include "audio_common_speech/stt_node.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -40,7 +40,7 @@
 #include "audio_common_msgs/msg/grammar_config.hpp"
 #include "audio_common_msgs/msg/transcription.hpp"
 
-namespace audio_common {
+namespace audio_common_speech {
 
 using std::placeholders::_1;
 using std::placeholders::_2;
@@ -436,4 +436,4 @@ void SttNode::execute_callback(
   }
 }
 
-} // namespace audio_common
+} // namespace audio_common_speech

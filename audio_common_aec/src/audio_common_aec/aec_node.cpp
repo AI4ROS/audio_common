@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include "audio_aec/aec_node.hpp"
+#include "audio_common_aec/aec_node.hpp"
 
 #include <cstdint>
 #include <functional>
@@ -38,7 +38,7 @@
 
 using std::placeholders::_1;
 
-namespace audio_aec {
+namespace audio_common_aec {
 namespace {
 
 constexpr int64_t kThrottleMs = 1000;
@@ -293,4 +293,4 @@ void AecNode::publish_ready() {
   }
 }
 
-} // namespace audio_aec
+} // namespace audio_common_aec

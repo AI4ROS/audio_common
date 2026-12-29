@@ -26,7 +26,7 @@
 #include <cstddef>
 #include <memory>
 
-namespace audio_aec {
+namespace audio_common_aec {
 
 /**
  * @brief Mono acoustic echo canceller backed by WebRTC AudioProcessing.
@@ -111,6 +111,6 @@ private:
   std::unique_ptr<Impl> impl_;
 };
 
-} // namespace audio_aec
+} // namespace audio_common_aec
 
 #endif // AUDIO_AEC__WEBRTC_AEC_HPP_

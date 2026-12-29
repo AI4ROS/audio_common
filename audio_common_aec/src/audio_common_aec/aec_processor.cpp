@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include "audio_aec/aec_processor.hpp"
+#include "audio_common_aec/aec_processor.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -33,7 +33,7 @@
 #include "audio_common_dsp/sample_format.hpp"
 #include "audio_common_dsp/time_utils.hpp"
 
-namespace audio_aec {
+namespace audio_common_aec {
 namespace {
 
 AecProcessorConfig validate_config(const AecProcessorConfig &config) {
@@ -543,4 +543,4 @@ int64_t AecProcessor::next_mic_stamp() const {
   return 0;
 }
 
-} // namespace audio_aec
+} // namespace audio_common_aec

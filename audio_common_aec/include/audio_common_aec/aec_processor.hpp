@@ -28,10 +28,10 @@
 #include <deque>
 #include <vector>
 
-#include "audio_aec/webrtc_aec.hpp"
+#include "audio_common_aec/webrtc_aec.hpp"
 #include "audio_common_dsp/resampler.hpp"
 
-namespace audio_aec {
+namespace audio_common_aec {
 
 /// @brief Configuration for AecProcessor.
 struct AecProcessorConfig {
@@ -331,6 +331,6 @@ private:
   uint64_t reference_reset_count_;
 };
 
-} // namespace audio_aec
+} // namespace audio_common_aec
 
 #endif // AUDIO_AEC__AEC_PROCESSOR_HPP_

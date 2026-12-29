@@ -29,7 +29,7 @@
 #include <stdexcept>
 #include <vector>
 
-#include "audio_aec/aec_processor.hpp"
+#include "audio_common_aec/aec_processor.hpp"
 
 namespace {
 
@@ -83,24 +83,24 @@ std::vector<float> noise_reference(int rate, double seconds) {
 }
 
 void construct_with_mic_buffer(int mic_buffer_ms) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = mic_buffer_ms;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 }
 
 void construct_with_reference_lead(int reference_lead_ms) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.reference_lead_ms = reference_lead_ms;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 }
 
 void construct_with_reference_wait(int reference_wait_ms) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.reference_wait_ms = reference_wait_ms;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 }
 
 /// @brief Deterministic speech-like chirp with a syllabic envelope.
@@ -200,9 +200,9 @@ int64_t sample_stamp(int64_t start_ns, int sample, int rate) {
  * AecProcessor (fallback sanitization, reset, had_error(), last_error()) is
  * the code under test.
  */
-class ScriptedAecProcessor : public audio_aec::AecProcessor {
+class ScriptedAecProcessor : public audio_common_aec::AecProcessor {
 public:
-  using audio_aec::AecProcessor::AecProcessor;
+  using audio_common_aec::AecProcessor::AecProcessor;
 
   void fail_next(int error_code) { this->failure_code_ = error_code; }
   void emit_non_finite_next() { this->non_finite_next_ = true; }
@@ -222,7 +222,7 @@ protected:
       }
       return true;
     }
-    return audio_aec::AecProcessor::process_aec_frame(reference, mic, processed,
+    return audio_common_aec::AecProcessor::process_aec_frame(reference, mic, processed,
                                                       error_code);
   }
 
@@ -234,17 +234,17 @@ private:
 } // namespace
 
 TEST(AecProcessorTest, NoReferencePassesMicThrough) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 100;
   config.output_chunk_ms = 20;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   ASSERT_EQ(processor.rate(), 16000);
   ASSERT_EQ(processor.frame_size(), 160);
 
   const auto input = sine(440.0, 16000, 0.5, 0.5);
-  std::vector<audio_aec::OutputChunk> chunks;
+  std::vector<audio_common_aec::OutputChunk> chunks;
   const int chunk_frames = 320;
   for (size_t offset = 0; offset < input.size(); offset += chunk_frames) {
     const size_t count = std::min<size_t>(chunk_frames, input.size() - offset);
@@ -279,14 +279,14 @@ TEST(AecProcessorTest, RejectsMicBufferAboveMaximum) {
 }
 
 TEST(AecProcessorTest, StreamsAtMaximumMicBuffer) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 500;
   config.output_chunk_ms = 20;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const auto input = sine(440.0, 16000, 5.0, 0.4);
-  std::vector<audio_aec::OutputChunk> chunks;
+  std::vector<audio_common_aec::OutputChunk> chunks;
   const size_t block_frames = 1600; // 100 ms at 16 kHz.
   for (size_t offset = 0; offset < input.size(); offset += block_frames) {
     const size_t count = std::min(block_frames, input.size() - offset);
@@ -310,11 +310,11 @@ TEST(AecProcessorTest, StreamsAtMaximumMicBuffer) {
 }
 
 TEST(AecProcessorTest, SyntheticEchoIsReduced) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 100;
   config.output_chunk_ms = 20;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const int rate = 16000;
   const int delay_samples = rate * 20 / 1000;
@@ -326,7 +326,7 @@ TEST(AecProcessorTest, SyntheticEchoIsReduced) {
     mic[i] = 0.5f * reference[i - delay_samples];
   }
 
-  std::vector<audio_aec::OutputChunk> chunks;
+  std::vector<audio_common_aec::OutputChunk> chunks;
   for (size_t offset = 0; offset < total; offset += 160) {
     const std::vector<float> ref_block(reference.begin() + offset,
                                        reference.begin() + offset + 160);
@@ -355,11 +355,11 @@ TEST(AecProcessorTest, SyntheticEchoIsReduced) {
 }
 
 TEST(AecProcessorTest, DoubleTalkPreservesNearEnd) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 100;
   config.output_chunk_ms = 20;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const int rate = 16000;
   const int delay_samples = rate * 20 / 1000;
@@ -376,7 +376,7 @@ TEST(AecProcessorTest, DoubleTalkPreservesNearEnd) {
     mic[total - near_end.size() + i] += near_end[i];
   }
 
-  std::vector<audio_aec::OutputChunk> chunks;
+  std::vector<audio_common_aec::OutputChunk> chunks;
   for (size_t offset = 0; offset < total; offset += 160) {
     const std::vector<float> ref_block(reference.begin() + offset,
                                        reference.begin() + offset + 160);
@@ -408,12 +408,12 @@ TEST(AecProcessorTest, DoubleTalkPreservesNearEnd) {
 }
 
 TEST(AecProcessorTest, ReferenceGapRecovers) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 100;
   config.output_chunk_ms = 20;
   config.reference_timeout_ms = 500;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const int rate = 16000;
   const int delay_samples = rate * 20 / 1000;
@@ -429,7 +429,7 @@ TEST(AecProcessorTest, ReferenceGapRecovers) {
     mic[i] = 0.5f * reference[i - delay_samples];
   }
 
-  std::vector<audio_aec::OutputChunk> chunks;
+  std::vector<audio_common_aec::OutputChunk> chunks;
   for (size_t offset = 0; offset < total; offset += 160) {
     const std::vector<float> ref_block(reference.begin() + offset,
                                        reference.begin() + offset + 160);
@@ -461,11 +461,11 @@ TEST(AecProcessorTest, ReferenceGapRecovers) {
 }
 
 TEST(AecProcessorTest, NonFiniteInputAt48kDoesNotPoisonResampler) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 100;
   config.output_chunk_ms = 20;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const int input_rate = 48000;
   std::vector<float> bad(4800, 0.0f); // 100 ms.
@@ -512,7 +512,7 @@ TEST(AecProcessorTest, NonFiniteInputAt48kDoesNotPoisonResampler) {
 }
 
 TEST(AecProcessorTest, WebrtcFailureFallsBackResetsAndReportsCode) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 0;
   config.output_chunk_ms = 10;
@@ -556,7 +556,7 @@ TEST(AecProcessorTest, WebrtcFailureFallsBackResetsAndReportsCode) {
 }
 
 TEST(AecProcessorTest, NonFiniteWebrtcOutputIsSanitizedAndResets) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 0;
   config.output_chunk_ms = 10;
@@ -598,12 +598,12 @@ TEST(AecProcessorTest, NonFiniteWebrtcOutputIsSanitizedAndResets) {
 }
 
 TEST(AecProcessorTest, ReferenceTimeoutClearsPrefilledFifo) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 0;
   config.output_chunk_ms = 10;
   config.reference_timeout_ms = 100;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const auto reference = sine(440.0, 16000, 1.0, 0.3);
   processor.push_reference(reference, 16000, 1000000000LL);
@@ -627,13 +627,13 @@ TEST(AecProcessorTest, RejectsReferenceLeadAndWaitOutOfRange) {
 }
 
 TEST(AecProcessorTest, WaitsForLateTimestampedReference) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 0;
   config.output_chunk_ms = 10;
   config.reference_lead_ms = 0;
   config.reference_wait_ms = 100;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const auto reference = sine(440.0, 16000, 0.01, 0.3);
   const auto mic = sine(440.0, 16000, 0.01, 0.5);
@@ -651,13 +651,13 @@ TEST(AecProcessorTest, WaitsForLateTimestampedReference) {
 }
 
 TEST(AecProcessorTest, ReferenceLeadMovesTheTargetTimestamp) {
-  audio_aec::AecProcessorConfig config;
+  audio_common_aec::AecProcessorConfig config;
   config.rate = 16000;
   config.mic_buffer_ms = 0;
   config.output_chunk_ms = 10;
   config.reference_lead_ms = 50;
   config.reference_wait_ms = 100;
-  audio_aec::AecProcessor processor(config);
+  audio_common_aec::AecProcessor processor(config);
 
   const auto reference = sine(440.0, 16000, 0.01, 0.3);
   const auto mic = sine(440.0, 16000, 0.01, 0.5);

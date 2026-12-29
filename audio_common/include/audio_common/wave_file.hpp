@@ -39,7 +39,7 @@ namespace audio_common {
  * @par Typical usage
  * @code
  * WaveFile wf("/path/to/file.wav");
- * if (!wf.open()) { /* handle error *\/ }
+ * if (!wf.open()) { ... }
  * std::vector<float> buf;
  * while (wf.read(buf, 512)) {
  *     // process buf ...

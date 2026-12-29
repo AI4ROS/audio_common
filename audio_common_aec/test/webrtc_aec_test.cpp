@@ -25,10 +25,10 @@
 #include <stdexcept>
 #include <vector>
 
-#include "audio_aec/webrtc_aec.hpp"
+#include "audio_common_aec/webrtc_aec.hpp"
 
 TEST(WebrtcAecTest, ProcessesSilenceAndResets) {
-  audio_aec::WebrtcAec aec(16000, true, false, false);
+  audio_common_aec::WebrtcAec aec(16000, true, false, false);
   ASSERT_EQ(aec.sample_rate(), 16000);
   ASSERT_EQ(aec.frame_size(), 160);
 
@@ -48,7 +48,7 @@ TEST(WebrtcAecTest, ProcessesSilenceAndResets) {
 }
 
 TEST(WebrtcAecTest, RejectsWrongFrameSize) {
-  audio_aec::WebrtcAec aec(16000, true, false, false);
+  audio_common_aec::WebrtcAec aec(16000, true, false, false);
   std::vector<float> input(100, 0.0f);
   std::vector<float> output(100, 0.0f);
   EXPECT_FALSE(aec.process_render(input.data(), input.size()));
@@ -56,16 +56,16 @@ TEST(WebrtcAecTest, RejectsWrongFrameSize) {
 }
 
 TEST(WebrtcAecTest, RejectsUnsupportedSampleRate) {
-  EXPECT_THROW(audio_aec::WebrtcAec(11025, true, false, false),
+  EXPECT_THROW(audio_common_aec::WebrtcAec(11025, true, false, false),
                std::invalid_argument);
-  EXPECT_THROW(audio_aec::WebrtcAec(0, true, false, false),
+  EXPECT_THROW(audio_common_aec::WebrtcAec(0, true, false, false),
                std::invalid_argument);
-  EXPECT_THROW(audio_aec::WebrtcAec(-16000, true, false, false),
+  EXPECT_THROW(audio_common_aec::WebrtcAec(-16000, true, false, false),
                std::invalid_argument);
 }
 
 TEST(WebrtcAecTest, LastErrorTracksProcessing) {
-  audio_aec::WebrtcAec aec(16000, true, false, false);
+  audio_common_aec::WebrtcAec aec(16000, true, false, false);
   std::vector<float> input(160, 0.0f);
   std::vector<float> output(160, 0.0f);
 

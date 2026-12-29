@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include "audio_aec/webrtc_aec.hpp"
+#include "audio_common_aec/webrtc_aec.hpp"
 
 #ifdef AUDIO_AEC_WEBRTC_NEW_API
 #include <modules/audio_processing/include/audio_processing.h>
@@ -32,7 +32,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace audio_aec {
+namespace audio_common_aec {
 namespace {
 
 int validate_sample_rate(int sample_rate) {
@@ -181,4 +181,4 @@ int WebrtcAec::frame_size() const { return this->impl_->frame_size_; }
 
 int WebrtcAec::last_error() const { return this->impl_->last_error_; }
 
-} // namespace audio_aec
+} // namespace audio_common_aec

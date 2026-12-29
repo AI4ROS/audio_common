@@ -1,8 +1,8 @@
-# audio_aec
+# audio_common_aec
 
 ## Overview
 
-`audio_aec` provides `aec_node`, an acoustic echo cancellation (AEC) node for
+`audio_common_aec` provides `aec_node`, an acoustic echo cancellation (AEC) node for
 ROS 2. The node removes the sound that the robot's own speaker is playing from
 the microphone signal, so the microphone can keep hearing the user during
 playback. It subscribes to a microphone topic and to a playback reference,
@@ -31,7 +31,7 @@ topic remapping.
 ```shell
 cd ~/ros2_ws
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-up-to audio_aec
+colcon build --packages-up-to audio_common_aec
 source install/setup.bash
 ```
 
@@ -42,7 +42,7 @@ pipeline, and falls back to 1.3 automatically if 0.3.1 is unavailable. To try
 the AEC3 API when both libraries are installed:
 
 ```shell
-colcon build --packages-select audio_aec --cmake-args -DAUDIO_AEC_USE_AEC3=ON
+colcon build --packages-select audio_common_aec --cmake-args -DAUDIO_AEC_USE_AEC3=ON
 ```
 
 AEC3 is more conservative in double-talk than the 0.3.1 high-suppression mode
@@ -125,7 +125,7 @@ This publishes the microphone on `/audio`.
 ### 2. TTS source
 
 ```shell
-ros2 run audio_common tts_node --ros-args -r audio:=/audio/out
+ros2 run audio_common_speech tts_node --ros-args -r audio:=/audio/out
 ```
 
 `tts_node` publishes on `/audio/out`, so the generated speech does not mix with
@@ -144,7 +144,7 @@ The player publishes the exact post-resampled frames written to the device on
 ### 4. AEC node
 
 ```shell
-ros2 run audio_aec aec_node --ros-args -r audio_reference:=/audio/played
+ros2 run audio_common_aec aec_node --ros-args -r audio_reference:=/audio/played
 ```
 
 The microphone and output keep their defaults, `/audio` and `/audio_clean`; the

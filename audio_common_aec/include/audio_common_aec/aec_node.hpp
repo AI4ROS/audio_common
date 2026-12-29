@@ -30,10 +30,10 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "audio_aec/aec_processor.hpp"
+#include "audio_common_aec/aec_processor.hpp"
 #include "audio_common_msgs/msg/audio_stamped.hpp"
 
-namespace audio_aec {
+namespace audio_common_aec {
 
 /**
  * @brief ROS 2 node that removes the playback reference from microphone
@@ -140,6 +140,6 @@ private:
   void publish_ready();
 };
 
-} // namespace audio_aec
+} // namespace audio_common_aec
 
 #endif // AUDIO_AEC__AEC_NODE_HPP_
