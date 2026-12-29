@@ -1,0 +1,6 @@
+string prompt                 # Context biasing prompt; empty uses node default
+string language ""            # Language code; empty uses node default, "auto" detects
+GrammarConfig grammar_config  # Optional grammar constraints; empty disables grammar
+---
+Transcription transcription   # Transcription result with text, timing, and language
+---

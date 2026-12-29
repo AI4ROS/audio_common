@@ -1,8 +1,8 @@
-string text
-string language "en"
-float32 volume 1.0
-float32 rate 1.0
+string text                           # Text to synthesize
+string language "en"                  # espeak voice/language code
+float32 volume 1.0                    # Volume multiplier (0.0 to 1.0)
+float32 rate 1.0                      # Speech rate multiplier (1.0 is normal)
 ---
-string text
+string text                           # Text that was synthesized
 ---
-audio_common_msgs/AudioStamped audio
+audio_common_msgs/AudioStamped audio  # Generated audio stream

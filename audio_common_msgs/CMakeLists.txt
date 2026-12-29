@@ -15,8 +15,14 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/AudioInfo.msg"
   "msg/Audio.msg"
   "msg/AudioStamped.msg"
+  "msg/GrammarConfig.msg"
+  "msg/Transcription.msg"
+  "action/STT.action"
   "action/TTS.action"
   "srv/MusicPlay.srv"
+  "srv/SetGrammar.srv"
+  "srv/SetInitPrompt.srv"
+  "srv/SetLanguage.srv"
   DEPENDENCIES std_msgs
 )
 

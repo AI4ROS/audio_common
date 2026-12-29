@@ -16,6 +16,8 @@
     <depend>audio_common_dsp</depend>
     <depend>portaudio19-dev</depend>
     <depend>espeak</depend>
+    <depend>libpocketsphinx-dev</depend>
+    <exec_depend>pocketsphinx-en-us</exec_depend>
     <export>
         <build_type>ament_cmake</build_type>
     </export>

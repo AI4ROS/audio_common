@@ -1,5 +1,5 @@
-string audio
-string file_path ""
-bool loop false
+string audio         # Built-in audio sample name (used when file_path is empty)
+string file_path ""  # Custom WAV file path; takes precedence over audio
+bool loop false      # Whether to repeat playback until stopped
 ---
-bool success
+bool success         # True if playback started successfully

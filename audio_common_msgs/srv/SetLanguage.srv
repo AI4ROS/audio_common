@@ -1,0 +1,3 @@
+string language ""  # Language code; empty uses node default, "auto" detects
+---
+bool success        # True if the language was applied

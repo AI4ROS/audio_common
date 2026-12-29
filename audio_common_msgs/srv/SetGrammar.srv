@@ -1,0 +1,3 @@
+GrammarConfig grammar_config  # Grammar to apply to subsequent transcriptions
+---
+bool success                  # True if the grammar was accepted

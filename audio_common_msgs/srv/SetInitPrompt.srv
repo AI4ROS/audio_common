@@ -1,0 +1,3 @@
+string prompt  # Context biasing prompt to apply
+---
+bool success   # True if the prompt was applied

@@ -179,6 +179,47 @@ Node to generate audio from text (TTS) using espeak.
 
 </details>
 
+### stt_node
+
+Simple prototype speech-to-text node using PocketSphinx. Install the
+development headers and English model first:
+
+<details>
+<summary>Click to expand</summary>
+
+#### Parameters
+
+- **model_path**: Directory containing the PocketSphinx English model (`en-us/`, `en-us.lm.bin`, and `cmudict-en-us.dict`). Default: `/usr/share/pocketsphinx/model/en-us`
+
+#### ROS 2 Interfaces
+
+- **audio**: Topic subscriber for microphone audio. Type: `audio_common_msgs/msg/AudioStamped`
+
+- **listen**: Action server to transcribe one utterance. Type: `audio_common_msgs/action/STT`
+  - Goal:
+    - `prompt`: Ignored by the prototype
+    - `language`: Must be empty, `"en"`, or `"en-us"`
+    - `grammar_config`: Optional JSGF grammar in `grammar`; `start_rule` selects the rule (default: first public rule)
+  - Result:
+    - `transcription`: Transcription result with text, timing, and `language: "en"`
+
+The node converts incoming audio to mono 16 kHz 16-bit PCM, feeds it to PocketSphinx, and returns a result when PocketSphinx detects the end of the utterance. It is an English-only prototype.
+
+JSGF grammar example:
+
+```shell
+ros2 action send_goal /listen audio_common_msgs/action/STT "{
+  grammar_config: {
+    grammar: '#JSGF V1.0; grammar commands; public <command> = turn left | turn right | stop;',
+    start_rule: 'commands.command'
+  }
+}"
+```
+
+If `start_rule` is omitted, PocketSphinx uses the first public rule in the grammar. `grammar_penalty` is ignored by the PocketSphinx prototype; the default PocketSphinx language weight is used.
+
+</details>
+
 ### aec_node
 
 Node to remove the speaker's audio from the microphone signal (acoustic echo cancellation), so a robot can keep listening while `tts_node` or `music_node` is playing. It subscribes to a microphone topic (`audio`) and a playback reference topic (`audio_reference`), and publishes cleaned mono audio on `audio_clean`. Echo cancellation is provided by WebRTC AudioProcessing.
@@ -228,6 +269,20 @@ Advanced TTS example with additional parameters:
 
 ```shell
 ros2 action send_goal /say audio_common_msgs/action/TTS "{'text': 'Hello World', 'language': 'en-us', 'volume': 0.8, 'rate': 1.2}"
+```
+
+### Speech-to-Text
+
+```shell
+ros2 run audio_common audio_capturer_node
+```
+
+```shell
+ros2 run audio_common stt_node
+```
+
+```shell
+ros2 action send_goal /listen audio_common_msgs/action/STT "{}"
 ```
 
 ### Music Player
