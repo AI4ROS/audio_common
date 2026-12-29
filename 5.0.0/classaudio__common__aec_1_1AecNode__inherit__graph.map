@@ -1,0 +1,5 @@
+<map id="audio_common_aec::AecNode" name="audio_common_aec::AecNode">
+<area shape="rect" id="Node000001" title="ROS 2 node that removes the playback reference from microphone audio with WebRTC acoustic echo cancel..." alt="" coords="5,79,203,105"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="57,5,151,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,46,107,79,101,79,101,46"/>
+</map>

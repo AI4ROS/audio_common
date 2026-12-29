@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['sample_5frate_5f_0',['sample_rate_',['../classaudio__common_1_1WaveFile.html#a508530d80ef3709ff1a022cb62e2ef88',1,'audio_common::WaveFile::sample_rate_'],['../classaudio__common__aec_1_1WebrtcAec_1_1Impl.html#ad6e7b4c1c70cd9490f712bd88c156875',1,'audio_common_aec::WebrtcAec::Impl::sample_rate_']]],
+  ['samples_1',['samples',['../structaudio__common_1_1AudioPlayerNode_1_1ReferenceBlock.html#a7b31d6776beaa21e37ae7adc789c46ad',1,'audio_common::AudioPlayerNode::ReferenceBlock::samples'],['../structaudio__common__aec_1_1OutputChunk.html#a83b69c1ab361afd509b80d2f96d2d536',1,'audio_common_aec::OutputChunk::samples'],['../structaudio__common__aec_1_1AecProcessor_1_1TimedBlock.html#a5165185acb3a8c59a9efd81454850a1f',1,'audio_common_aec::AecProcessor::TimedBlock::samples']]],
+  ['speech_5fstarted_5f_2',['speech_started_',['../classaudio__common__speech_1_1SttNode.html#a108c363e7e092c70d1207db9e3c31baa',1,'audio_common_speech::SttNode']]],
+  ['stamp_3',['stamp',['../structaudio__common_1_1AudioPlayerNode_1_1ReferenceBlock.html#a320728c0dc12eca9a1bf297b685933e7',1,'audio_common::AudioPlayerNode::ReferenceBlock']]],
+  ['stamp_5fns_4',['stamp_ns',['../structaudio__common__aec_1_1OutputChunk.html#a722b343810986210de07b4ba0fcc567e',1,'audio_common_aec::OutputChunk::stamp_ns'],['../structaudio__common__aec_1_1AecProcessor_1_1TimedBlock.html#a5e790761941be7cf4c509384dd5667bc',1,'audio_common_aec::AecProcessor::TimedBlock::stamp_ns']]],
+  ['start_5ftime_5f_5',['start_time_',['../classaudio__common__speech_1_1SttNode.html#ae9dc790e5e634622db75fd47036a945b',1,'audio_common_speech::SttNode']]],
+  ['state_5fcv_5f_6',['state_cv_',['../classaudio__common__speech_1_1SttNode.html#a4dccf8656ed9a300181343e4597fd3c6',1,'audio_common_speech::SttNode']]],
+  ['state_5fmutex_5f_7',['state_mutex_',['../classaudio__common__speech_1_1SttNode.html#a2c7449fee30b3f937363d508b71b0c9e',1,'audio_common_speech::SttNode']]],
+  ['stop_8',['stop',['../structaudio__common_1_1AudioPlayerNode_1_1PlaybackStream.html#a4040a2e765a761ea08e36b4bc5ef42e0',1,'audio_common::AudioPlayerNode::PlaybackStream']]],
+  ['stop_5fmusic_5f_9',['stop_music_',['../classaudio__common_1_1MusicNode.html#adc3e640c83a7dede933fa69fcbee9ea9',1,'audio_common::MusicNode']]],
+  ['stop_5frequested_5f_10',['stop_requested_',['../classaudio__common__speech_1_1SttNode.html#ad8e4145d48da5d39a60cd147ba59e132',1,'audio_common_speech::SttNode']]],
+  ['stop_5fservice_5f_11',['stop_service_',['../classaudio__common_1_1MusicNode.html#a885f7815839657513d7f450225fae647',1,'audio_common::MusicNode']]],
+  ['stream_12',['stream',['../structaudio__common_1_1AudioPlayerNode_1_1PlaybackStream.html#aa9f2b3dabcc6efc7c5d91a7178fe7740',1,'audio_common::AudioPlayerNode::PlaybackStream']]],
+  ['stream_5f_13',['stream_',['../classaudio__common_1_1AudioCapturerNode.html#ac098e8a401a7075c4c8f76353290e079',1,'audio_common::AudioCapturerNode']]],
+  ['stream_5fdelay_5fms_14',['stream_delay_ms',['../structaudio__common__aec_1_1AecProcessorConfig.html#a08928454f637862e4cd950924495a9b8',1,'audio_common_aec::AecProcessorConfig']]],
+  ['stream_5fdict_5f_15',['stream_dict_',['../classaudio__common_1_1AudioPlayerNode.html#a7bcf02f1deafdaba1e9eb1d10bb91969',1,'audio_common::AudioPlayerNode']]]
+];

@@ -1,0 +1,21 @@
+<map id="audio_common_speech::SttNode" name="audio_common_speech::SttNode">
+<area shape="rect" id="Node000001" title="Simple ROS 2 speech&#45;to&#45;text node backed by PocketSphinx." alt="" coords="714,184,872,224"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="385,6,478,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="493,6,539,3,591,5,643,15,691,36,728,68,756,108,776,149,788,182,783,184,771,151,752,111,724,72,689,41,641,20,590,10,539,8,494,11"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="393,90,470,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="486,100,583,108,638,118,691,133,734,155,769,181,766,185,731,160,689,138,637,123,582,113,486,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="46,82,170,123"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="185,100,392,100,392,105,185,105"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="391,160,472,186"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="488,175,714,195,713,200,487,181"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="339,210,524,251"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="539,233,613,233,690,227,717,222,718,227,690,232,613,238,539,239"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="391,275,472,301"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="488,287,583,283,637,275,689,262,729,244,763,222,766,227,731,249,691,267,638,280,584,288,488,292"/>
+<area shape="rect" id="Node000008" href="$classaudio__common__dsp_1_1Resampler.html" title="Streaming sample&#45;rate converter with an anti&#45;alias low&#45;pass filter." alt="" coords="329,326,534,351"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="549,344,621,336,656,327,689,314,717,295,742,271,778,223,782,226,746,275,721,299,691,319,657,332,621,341,550,349"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="44,288,172,314"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="188,308,328,324,328,329,187,313"/>
+<area shape="rect" id="Node000010" href="$structaudio__common__dsp_1_1Resampler_1_1Biquad.html" title="Second&#45;order IIR low&#45;pass section in transposed direct form II." alt="" coords="5,356,211,396"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="226,376,304,370,349,361,390,349,391,355,350,366,305,375,226,381"/>
+</map>
