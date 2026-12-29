@@ -222,8 +222,8 @@ protected:
       }
       return true;
     }
-    return audio_common_aec::AecProcessor::process_aec_frame(reference, mic, processed,
-                                                      error_code);
+    return audio_common_aec::AecProcessor::process_aec_frame(
+        reference, mic, processed, error_code);
   }
 
 private:

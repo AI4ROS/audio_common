@@ -6,10 +6,6 @@ Speech-to-text (STT) and text-to-speech (TTS) nodes for `audio_common`.
 
 Install the system speech dependencies:
 
-```shell
-sudo apt install espeak libpocketsphinx-dev pocketsphinx-en-us
-```
-
 Then build the package:
 
 ```shell
