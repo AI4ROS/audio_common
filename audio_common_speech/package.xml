@@ -15,6 +15,7 @@
     <depend>audio_common_msgs</depend>
     <depend>audio_common_dsp</depend>
     <depend>espeak</depend>
+    <depend>libsphinxbase-dev</depend>
     <depend>libpocketsphinx-dev</depend>
     <exec_depend>pocketsphinx-en-us</exec_depend>
     <export>
