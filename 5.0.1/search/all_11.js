@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['main_0',['main',['../audio__capturer__main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;audio_capturer_main.cpp'],['../audio__player__main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;audio_player_main.cpp'],['../music__main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;music_main.cpp'],['../stt__main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;stt_main.cpp'],['../tts__main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;tts_main.cpp'],['../aec__main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;aec_main.cpp']]],
+  ['make_5flowpass_1',['make_lowpass',['../classaudio__common__dsp_1_1Resampler.html#ac9111c7577fae42fa2007442b8c590fe',1,'audio_common_dsp::Resampler']]],
+  ['make_5freference_5fmessage_2',['make_reference_message',['../namespaceaudio__common.html#ac694b9a1814e20512d225dfabca1bc76',1,'audio_common']]],
+  ['mic_5favailable_5f_3',['mic_available_',['../classaudio__common__aec_1_1AecProcessor.html#a6f782138bea2a0c08ac6867c9194f181',1,'audio_common_aec::AecProcessor']]],
+  ['mic_5fbuffer_5fframes_5f_4',['mic_buffer_frames_',['../classaudio__common__aec_1_1AecProcessor.html#a86bfd1c8d268b729305b81cc4c750b60',1,'audio_common_aec::AecProcessor']]],
+  ['mic_5fbuffer_5fms_5',['mic_buffer_ms',['../structaudio__common__aec_1_1AecProcessorConfig.html#a4107cac3f85de04d93c66ad470401156',1,'audio_common_aec::AecProcessorConfig']]],
+  ['mic_5fcallback_6',['mic_callback',['../classaudio__common__aec_1_1AecNode.html#a5c4c95aa02ad94a8644bcff1a28c1745',1,'audio_common_aec::AecNode']]],
+  ['mic_5fcapacity_5fframes_5f_7',['mic_capacity_frames_',['../classaudio__common__aec_1_1AecProcessor.html#a739262d337608da29bf4ba9fa410d333',1,'audio_common_aec::AecProcessor']]],
+  ['mic_5ffifo_5f_8',['mic_fifo_',['../classaudio__common__aec_1_1AecProcessor.html#a7a5880b6931f4fa30b323ae1aef82d37',1,'audio_common_aec::AecProcessor']]],
+  ['mic_5fresampler_5f_9',['mic_resampler_',['../classaudio__common__aec_1_1AecProcessor.html#a90fdc091116d7924ad17ddfa1eefeef5',1,'audio_common_aec::AecProcessor']]],
+  ['mic_5fsub_5f_10',['mic_sub_',['../classaudio__common__aec_1_1AecNode.html#a65f8a1e7a68d9d087ff32eefa95cdeaf',1,'audio_common_aec::AecNode']]],
+  ['microphone_11',['1. Microphone',['../dir_17e3d05404581d8acda175339207abb8.html#autotoc_md42',1,'']]],
+  ['microphone_12',['microphone',['../dir_17e3d05404581d8acda175339207abb8.html#autotoc_md46',1,'5. Monitor the cleaned microphone'],['../dir_17e3d05404581d8acda175339207abb8.html#autotoc_md48',1,'Optional: listen to the cleaned microphone']]],
+  ['model_5fpath_5f_13',['model_path_',['../classaudio__common__speech_1_1SttNode.html#aa6e55324949bbfffdc3686f2922492b3',1,'audio_common_speech::SttNode']]],
+  ['monitor_20the_20cleaned_20microphone_14',['5. Monitor the cleaned microphone',['../dir_17e3d05404581d8acda175339207abb8.html#autotoc_md46',1,'']]],
+  ['multi_5fchannel_5fresampler_2ecpp_15',['multi_channel_resampler.cpp',['../multi__channel__resampler_8cpp.html',1,'']]],
+  ['multi_5fchannel_5fresampler_2ehpp_16',['multi_channel_resampler.hpp',['../multi__channel__resampler_8hpp.html',1,'']]],
+  ['multichannelresampler_17',['MultiChannelResampler',['../classaudio__common__dsp_1_1MultiChannelResampler.html',1,'audio_common_dsp']]],
+  ['music_20player_18',['Music Player',['../index.html#autotoc_md20',1,'']]],
+  ['music_5fmain_2ecpp_19',['music_main.cpp',['../music__main_8cpp.html',1,'']]],
+  ['music_5fnode_20',['music_node',['../index.html#autotoc_md11',1,'']]],
+  ['music_5fnode_2ecpp_21',['music_node.cpp',['../music__node_8cpp.html',1,'']]],
+  ['music_5fnode_2ehpp_22',['music_node.hpp',['../music__node_8hpp.html',1,'']]],
+  ['musicnode_23',['MusicNode',['../classaudio__common_1_1MusicNode.html',1,'audio_common::MusicNode'],['../classaudio__common_1_1MusicNode.html#ac3c925e8be424986342fe58420d7d1ef',1,'audio_common::MusicNode::MusicNode()']]],
+  ['mutex_5f_24',['mutex_',['../classaudio__common__aec_1_1AecNode.html#a4a919853cde534659015783192dc2f64',1,'audio_common_aec::AecNode']]]
+];

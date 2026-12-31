@@ -1,0 +1,11 @@
+<map id="audio_common_dsp::MultiChannelResampler" name="audio_common_dsp::MultiChannelResampler">
+<area shape="rect" id="Node000001" title="Streaming interleaved multichannel sample&#45;rate converter." alt="" coords="54,346,273,386"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="71,234,256,275"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,290,166,345,161,345,161,290"/>
+<area shape="rect" id="Node000003" href="$classaudio__common__dsp_1_1Resampler.html" title="Streaming sample&#45;rate converter with an anti&#45;alias low&#45;pass filter." alt="" coords="61,137,266,163"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="166,178,166,234,161,234,161,178"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,13,133,38"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="90,50,156,135,152,138,86,53"/>
+<area shape="rect" id="Node000005" href="$structaudio__common__dsp_1_1Resampler_1_1Biquad.html" title="Second&#45;order IIR low&#45;pass section in transposed direct form II." alt="" coords="157,5,362,46"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="237,60,175,138,171,135,233,57"/>
+</map>

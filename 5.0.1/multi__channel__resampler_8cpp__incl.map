@@ -1,0 +1,19 @@
+<map id="audio_common_dsp/src/multi_channel_resampler.cpp" name="audio_common_dsp/src/multi_channel_resampler.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="306,5,500,46"/>
+<area shape="rect" id="Node000002" href="$multi__channel__resampler_8hpp.html" title=" " alt="" coords="49,94,218,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="342,49,210,91,208,86,341,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="105,256,162,282"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="367,49,337,69,309,96,292,125,285,153,278,181,258,210,220,239,178,258,176,253,217,234,254,206,273,179,280,152,287,123,305,92,333,65,364,44"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="319,102,393,127"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="395,48,372,89,368,87,390,45"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="417,102,482,127"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="416,45,438,87,434,89,411,48"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="506,102,583,127"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="436,44,513,91,511,96,434,49"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="607,102,658,127"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="467,44,596,92,597,92,595,97,594,96,465,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="71,138,43,151,20,168,9,186,9,196,13,207,28,225,48,239,91,257,89,261,45,243,25,229,9,210,3,197,4,185,16,164,40,147,69,133"/>
+<area shape="rect" id="Node000004" href="$resampler_8hpp.html" title=" " alt="" coords="22,183,245,208"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="136,135,136,167,131,167,131,135"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="136,209,136,241,131,241,131,209"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,129,99,155"/>
+<area shape="rect" id="Node000001" href="$classaudio__common_1_1AudioCapturerNode.html" title="ROS 2 node that captures audio from a microphone via PortAudio and publishes it as stamped audio mess..." alt="" coords="147,5,375,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="68,115,101,76,122,56,145,40,170,29,172,34,148,44,125,60,105,79,72,118"/>
+<area shape="rect" id="Node000002" href="$classaudio__common_1_1AudioPlayerNode.html" title="ROS 2 node that subscribes to stamped audio messages and plays them through a PortAudio output device..." alt="" coords="153,55,368,80"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="86,119,146,89,181,78,182,84,148,94,88,123"/>
+<area shape="rect" id="Node000003" href="$classaudio__common_1_1MusicNode.html" title="ROS 2 node that streams WAV music files by publishing audio chunks and exposes ROS 2 services to cont..." alt="" coords="170,104,352,130"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="114,132,170,125,170,130,114,137"/>
+<area shape="rect" id="Node000004" href="$classaudio__common__aec_1_1AecNode.html" title="ROS 2 node that removes the playback reference from microphone audio with WebRTC acoustic echo cancel..." alt="" coords="162,153,360,179"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="114,147,162,152,161,157,114,152"/>
+<area shape="rect" id="Node000005" href="$classaudio__common__speech_1_1SttNode.html" title="Simple ROS 2 speech&#45;to&#45;text node backed by PocketSphinx." alt="" coords="182,203,340,244"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="90,161,148,189,182,201,180,206,146,194,87,165"/>
+<area shape="rect" id="Node000006" href="$classaudio__common__speech_1_1TtsNode.html" title="ROS 2 node that converts text to speech using espeak and streams the resulting audio via a ROS 2 acti..." alt="" coords="182,268,340,309"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="71,167,103,211,124,234,148,253,183,270,180,275,145,258,121,238,99,215,66,170"/>
+</map>
