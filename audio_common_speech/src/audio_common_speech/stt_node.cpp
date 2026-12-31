@@ -31,8 +31,12 @@
 #include <utility>
 #include <vector>
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+#include <pocketsphinx.h>
+#else
 #include <pocketsphinx/ps_search.h>
 #include <sphinxbase/jsgf.h>
+#endif
 
 #include "audio_common_dsp/audio_converter.hpp"
 #include "audio_common_msgs/action/stt.hpp"
@@ -68,7 +72,11 @@ SttNode::SttNode() : Node("stt_node") {
         this->model_path_ + "'");
   }
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  const char *default_search = ps_current_search(this->ps_);
+#else
   const char *default_search = ps_get_search(this->ps_);
+#endif
   if (default_search != nullptr) {
     this->default_search_name_ = default_search;
   }
@@ -98,14 +106,27 @@ SttNode::~SttNode() {
     this->worker_.join();
   }
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  if (this->endpointer_ != nullptr) {
+    ps_endpointer_free(this->endpointer_);
+    this->endpointer_ = nullptr;
+  }
+#endif
   if (this->ps_ != nullptr) {
     ps_free(this->ps_);
     this->ps_ = nullptr;
   }
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  if (this->config_ != nullptr) {
+    ps_config_free(this->config_);
+    this->config_ = nullptr;
+  }
+#else
   if (this->config_ != nullptr) {
     cmd_ln_free_r(this->config_);
     this->config_ = nullptr;
   }
+#endif
 }
 
 bool SttNode::initialize_decoder() {
@@ -113,6 +134,21 @@ bool SttNode::initialize_decoder() {
   std::string lm_path = this->model_path_ + "/en-us.lm.bin";
   std::string dict_path = this->model_path_ + "/cmudict-en-us.dict";
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  this->config_ = ps_config_init(nullptr);
+  if (this->config_ == nullptr) {
+    return false;
+  }
+  if (ps_config_set_str(this->config_, "hmm", hmm_path.c_str()) == nullptr ||
+      ps_config_set_str(this->config_, "lm", lm_path.c_str()) == nullptr ||
+      ps_config_set_str(this->config_, "dict", dict_path.c_str()) == nullptr ||
+      ps_config_set_int(this->config_, "samprate", kSampleRate) == nullptr ||
+      ps_config_set_str(this->config_, "logfn", "/dev/null") == nullptr) {
+    ps_config_free(this->config_);
+    this->config_ = nullptr;
+    return false;
+  }
+#else
   this->config_ =
       cmd_ln_init(nullptr, ps_args(), TRUE, "-hmm", hmm_path.c_str(), "-lm",
                   lm_path.c_str(), "-dict", dict_path.c_str(), "-samprate",
@@ -120,10 +156,15 @@ bool SttNode::initialize_decoder() {
   if (this->config_ == nullptr) {
     return false;
   }
+#endif
 
   this->ps_ = ps_init(this->config_);
   if (this->ps_ == nullptr) {
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+    ps_config_free(this->config_);
+#else
     cmd_ln_free_r(this->config_);
+#endif
     this->config_ = nullptr;
     return false;
   }
@@ -171,7 +212,11 @@ bool SttNode::set_jsgf_grammar(
     return false;
   }
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  const double lw = ps_config_float(ps_get_config(this->ps_), "lw");
+#else
   const double lw = cmd_ln_float_r(ps_get_config(this->ps_), "-lw");
+#endif
   fsg_model_t *fsg = jsgf_build_fsg(jsgf, rule, ps_get_logmath(this->ps_),
                                     static_cast<float32>(lw));
   jsgf_grammar_free(jsgf);
@@ -183,6 +228,21 @@ bool SttNode::set_jsgf_grammar(
   if (this->grammar_active_) {
     this->restore_default_search();
   }
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  ps_remove_search(this->ps_, kGrammarSearchName);
+
+  if (ps_add_fsg(this->ps_, kGrammarSearchName, fsg) < 0) {
+    fsg_model_free(fsg);
+    RCLCPP_ERROR(this->get_logger(), "Failed to install JSGF grammar search");
+    return false;
+  }
+  fsg_model_free(fsg);
+
+  if (ps_activate_search(this->ps_, kGrammarSearchName) < 0) {
+    RCLCPP_ERROR(this->get_logger(), "Failed to activate JSGF grammar search");
+    return false;
+  }
+#else
   ps_unset_search(this->ps_, kGrammarSearchName);
 
   if (ps_set_fsg(this->ps_, kGrammarSearchName, fsg) < 0) {
@@ -196,6 +256,7 @@ bool SttNode::set_jsgf_grammar(
     RCLCPP_ERROR(this->get_logger(), "Failed to activate JSGF grammar search");
     return false;
   }
+#endif
 
   this->grammar_active_ = true;
   return true;
@@ -207,14 +268,54 @@ void SttNode::restore_default_search() {
   }
 
   if (!this->default_search_name_.empty()) {
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+    if (ps_activate_search(this->ps_, this->default_search_name_.c_str()) < 0) {
+#else
     if (ps_set_search(this->ps_, this->default_search_name_.c_str()) < 0) {
+#endif
       RCLCPP_ERROR(this->get_logger(),
                    "Failed to restore default PocketSphinx search '%s'",
                    this->default_search_name_.c_str());
     }
   }
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  ps_remove_search(this->ps_, kGrammarSearchName);
+#else
   ps_unset_search(this->ps_, kGrammarSearchName);
+#endif
   this->grammar_active_ = false;
+}
+
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+bool SttNode::reset_endpointer() {
+  if (this->endpointer_ != nullptr) {
+    ps_endpointer_free(this->endpointer_);
+    this->endpointer_ = nullptr;
+  }
+  this->endpointer_ =
+      ps_endpointer_init(0.0, 0.0, PS_VAD_LOOSE, kSampleRate, 0.0);
+  this->frame_buffer_.clear();
+  return this->endpointer_ != nullptr;
+}
+#endif
+
+void SttNode::complete_transcription(const char *hyp) {
+  this->transcription_msg_.text = this->trim(hyp != nullptr ? hyp : "");
+  this->transcription_msg_.language = "en";
+  this->transcription_msg_.audio_time =
+      static_cast<float>(this->processed_samples_) /
+      static_cast<float>(kSampleRate);
+  this->transcription_msg_.transcription_time =
+      std::chrono::duration<float>(std::chrono::steady_clock::now() -
+                                   this->start_time_)
+          .count();
+
+  RCLCPP_INFO(this->get_logger(), "Text heard: %s",
+              this->transcription_msg_.text.c_str());
+
+  this->transcription_complete_ = true;
+  this->listening_ = false;
+  this->state_cv_.notify_all();
 }
 
 std::string SttNode::trim(const std::string &text) {
@@ -245,7 +346,7 @@ void SttNode::audio_callback(
   }
 
   std::lock_guard<std::mutex> lock(this->state_mutex_);
-  if (!this->listening_ || !this->decoder_active_ || this->ps_ == nullptr) {
+  if (!this->listening_ || this->ps_ == nullptr) {
     return;
   }
 
@@ -277,6 +378,65 @@ void SttNode::audio_callback(
     pcm[i] = static_cast<int16_t>(std::lrint(sample * 32767.0f));
   }
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  this->processed_samples_ += samples.size();
+  this->frame_buffer_.insert(this->frame_buffer_.end(), pcm.begin(), pcm.end());
+
+  const std::size_t frame_size = ps_endpointer_frame_size(this->endpointer_);
+  std::size_t offset = 0;
+
+  while (this->listening_ &&
+         this->frame_buffer_.size() - offset >= frame_size) {
+    const bool was_in_speech = ps_endpointer_in_speech(this->endpointer_) != 0;
+    const int16_t *speech = ps_endpointer_process(
+        this->endpointer_, this->frame_buffer_.data() + offset);
+    offset += frame_size;
+
+    if (speech == nullptr) {
+      continue;
+    }
+
+    if (!was_in_speech) {
+      if (ps_start_utt(this->ps_) < 0) {
+        RCLCPP_ERROR(this->get_logger(),
+                     "Failed to start PocketSphinx utterance");
+        this->processing_failed_ = true;
+        this->transcription_complete_ = true;
+        this->listening_ = false;
+        this->state_cv_.notify_all();
+        break;
+      }
+      this->decoder_active_ = true;
+      this->speech_started_ = true;
+    }
+
+    if (ps_process_raw(this->ps_, speech, frame_size, FALSE, FALSE) < 0) {
+      RCLCPP_ERROR(this->get_logger(), "PocketSphinx processing failed");
+      this->processing_failed_ = true;
+      this->transcription_complete_ = true;
+      this->listening_ = false;
+      this->state_cv_.notify_all();
+      break;
+    }
+
+    if (!ps_endpointer_in_speech(this->endpointer_)) {
+      ps_end_utt(this->ps_);
+      this->decoder_active_ = false;
+      int32 score = 0;
+      const char *hyp = ps_get_hyp(this->ps_, &score);
+      this->complete_transcription(hyp);
+      break;
+    }
+  }
+
+  if (offset > 0) {
+    this->frame_buffer_.erase(this->frame_buffer_.begin(),
+                              this->frame_buffer_.begin() + offset);
+  }
+  if (!this->listening_) {
+    this->frame_buffer_.clear();
+  }
+#else
   if (ps_process_raw(this->ps_, pcm.data(), pcm.size(), FALSE, FALSE) < 0) {
     RCLCPP_ERROR(this->get_logger(), "PocketSphinx processing failed");
     this->processing_failed_ = true;
@@ -299,23 +459,9 @@ void SttNode::audio_callback(
 
     int32 score = 0;
     const char *hyp = ps_get_hyp(this->ps_, &score);
-    this->transcription_msg_.text = this->trim(hyp != nullptr ? hyp : "");
-    this->transcription_msg_.language = "en";
-    this->transcription_msg_.audio_time =
-        static_cast<float>(this->processed_samples_) /
-        static_cast<float>(kSampleRate);
-    this->transcription_msg_.transcription_time =
-        std::chrono::duration<float>(std::chrono::steady_clock::now() -
-                                     this->start_time_)
-            .count();
-
-    RCLCPP_INFO(this->get_logger(), "Text heard: %s",
-                this->transcription_msg_.text.c_str());
-
-    this->transcription_complete_ = true;
-    this->listening_ = false;
-    this->state_cv_.notify_all();
+    this->complete_transcription(hyp);
   }
+#endif
 }
 
 rclcpp_action::GoalResponse
@@ -378,6 +524,14 @@ void SttNode::handle_accepted(
       this->listening_ = false;
 
     } else {
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+      this->decoder_active_ = false;
+      this->listening_ = this->ps_ != nullptr && this->reset_endpointer();
+      if (!this->listening_) {
+        this->processing_failed_ = true;
+        this->transcription_complete_ = true;
+      }
+#else
       this->decoder_active_ =
           this->ps_ != nullptr && ps_start_utt(this->ps_) == 0;
       if (!this->decoder_active_) {
@@ -385,6 +539,7 @@ void SttNode::handle_accepted(
         this->transcription_complete_ = true;
       }
       this->listening_ = this->decoder_active_;
+#endif
     }
   }
 

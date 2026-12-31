@@ -25,14 +25,19 @@
 
 #include <chrono>
 #include <condition_variable>
+#include <cstdint>
 #include <memory>
 #include <mutex>
 #include <string>
 #include <thread>
 #include <vector>
 
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+#include <pocketsphinx.h>
+#else
 #include <pocketsphinx/pocketsphinx.h>
 #include <sphinxbase/cmd_ln.h>
+#endif
 
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp_action/rclcpp_action.hpp>
@@ -82,10 +87,22 @@ private:
   std::string model_path_;
 
   /// PocketSphinx configuration owned by the decoder.
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  ps_config_t *config_{nullptr};
+#else
   cmd_ln_t *config_{nullptr};
+#endif
 
   /// PocketSphinx decoder.
   ps_decoder_t *ps_{nullptr};
+
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  /// Endpointer used to segment speech utterances.
+  ps_endpointer_t *endpointer_{nullptr};
+
+  /// Buffered PCM samples waiting for a full endpointer frame.
+  std::vector<int16_t> frame_buffer_;
+#endif
 
   /// Name of the default language-model search.
   std::string default_search_name_;
@@ -159,6 +176,14 @@ private:
 
   /// Switches back to the default language-model search.
   void restore_default_search();
+
+#ifdef AUDIO_COMMON_SPEECH_POCKETSPHINX5
+  /// Creates a fresh endpointer and clears buffered audio for a new goal.
+  bool reset_endpointer();
+#endif
+
+  /// Finalizes the transcript from the latest hypothesis.
+  void complete_transcription(const char *hyp);
 
   /// Trims leading and trailing whitespace.
   static std::string trim(const std::string &text);
