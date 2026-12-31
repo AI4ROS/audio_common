@@ -9,7 +9,8 @@ COPY . /root/ros2_ws/src
 
 # Install dependencies
 RUN source /opt/ros/${ROS_DISTRO}/setup.bash
-RUN rosdep update
+RUN apt update
+RUN rosdep update --include-eol-distros
 RUN rosdep install --from-paths src --ignore-src -r -y
 
 # Colcon the ws
